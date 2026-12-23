@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE Diagram SYSTEM "rtdsDiagram.dtd">
+
+<Diagram language="sdl" type="blk" defaultColorsNeedFixing="FALSE" name="bSuperviseur" showMsgData="full" linksCrossingAllowed="FALSE" cellWidthMm="4">
+
+<DiagramPartition name="Part. 0" nbPagesH="2" nbPagesV="1">
+<PageSpecification pageWidth="21.0" pageHeight="29.7" topMargin="0.0" bottomMargin="0.0" leftMargin="0.0" rightMargin="0.0" pageFooter="FALSE" scaleFactor="1.0"/>
+
+<Symbol symbolId="SYMB1" type="sdlBlkDgmFrm" xCenter="538" yCenter="420" fixedDimensions="TRUE" width="1033" height="775" color="-" fillColor="-">
+<Description></Description>
+<Text></Text>
+
+<Symbol symbolId="SYMB2" type="sdlText" xCenter="528" yCenter="176" fixedDimensions="FALSE" width="580" height="300" color="#000000" fillColor="#FFFFFF">
+<Description></Description>
+<Text>/* Types internes au superviseur (Etape 2) */
+NEWTYPE tEtatMachine
+  LITERALS eLibre, eAttenteAlim, eEnUsinage, eAttenteRetrait, eEnPanne;
+ENDNEWTYPE;
+
+NEWTYPE tTabEtatMach
+  ARRAY(tIdMachine, tEtatMachine)
+ENDNEWTYPE;
+
+NEWTYPE tTabCompteur
+  ARRAY(tIdMachine, INTEGER)
+ENDNEWTYPE;
+
+NEWTYPE tFileMach
+  ARRAY(tIdMachine, tIdMachine)
+ENDNEWTYPE;
+
+/* Signaux internes au bloc bSuperviseur */
+SIGNAL sDemandeUsinage(tIdMachine);
+SIGNAL sReqConvAlim(tIdMachine), sReqConvRetrait(tIdMachine);
+SIGNAL sPieceEnUsinage(tIdMachine), sMachineLiberee(tIdMachine);
+SIGNAL sPassageDefaillance;</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB3" type="sdlPrcs" xCenter="198" yCenter="495" fixedDimensions="FALSE" width="132" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>pReception</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB4" type="sdlPrcs" xCenter="528" yCenter="495" fixedDimensions="FALSE" width="176" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>pGestionMachines</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB5" type="sdlPrcs" xCenter="858" yCenter="495" fixedDimensions="FALSE" width="176" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>pGestionConvoyeur</Text>
+</Symbol>
+</Symbol>
+
+<Link linkId="LINK0" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>rOp_Rec</Text>
+<Connector attachedSymbolId="SYMB1" type="chnlgate" isOutside="FALSE" side="w" position="0.193548" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2">cOp_Sup</Text>
+</Connector>
+<Connector attachedSymbolId="SYMB3" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[(slOp_Sup)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="176"/>
+
+</Link>
+
+<Link linkId="LINK5" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>rMach_Op</Text>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB1" type="chnlgate" isOutside="FALSE" side="n" position="-0.019361" endType="midarrow">
+<Text id="1">[(slSup_Op)]</Text>
+<Text id="2">cOp_Sup</Text>
+</Connector>
+<LinkSegment orientation="v" length="-462"/>
+
+</Link>
+
+<Link linkId="LINK1" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>rRec_Mach</Text>
+<Connector attachedSymbolId="SYMB3" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[sPassageDefaillance]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[sDemandeUsinage]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="330"/>
+
+</Link>
+
+<Link linkId="LINK2" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>rMach_Conv</Text>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[sPieceEnUsinage,
+sMachineLiberee,
+sPassageDefaillance]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB5" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[sReqConvAlim,
+sReqConvRetrait]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="330"/>
+
+</Link>
+
+<Link linkId="LINK3" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>rRes_MachSup</Text>
+<Connector attachedSymbolId="SYMB1" type="chnlgate" isOutside="FALSE" side="s" position="-0.019361" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2">cSup_Res</Text>
+</Connector>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[sFinUsinage]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-312"/>
+
+</Link>
+
+<Link linkId="LINK4" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>rConv_Res</Text>
+<Connector attachedSymbolId="SYMB1" type="chnlgate" isOutside="FALSE" side="s" position="0.619555" endType="midarrow">
+<Text id="1">[(slSup_Res)]</Text>
+<Text id="2">cSup_Res</Text>
+</Connector>
+<Connector attachedSymbolId="SYMB5" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[sConvoyeurLibre,
+sConfRetirerPiece,
+sAnomalieAlim,
+sAnomalieMachRetrait,
+sAnomalieRetrait]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-312"/>
+
+</Link>
+</DiagramPartition>
+
+</Diagram>

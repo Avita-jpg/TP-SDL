@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE Diagram SYSTEM "rtdsDiagram.dtd">
+
+<Diagram language="sdl" type="sys" defaultColorsNeedFixing="FALSE" name="systeme_cellule_prod" showMsgData="full" linksCrossingAllowed="FALSE" cellWidthMm="4">
+
+<DiagramPartition name="Part. 0" nbPagesH="1" nbPagesV="1">
+<PageSpecification pageWidth="21.0" pageHeight="29.7" topMargin="0.0" bottomMargin="0.0" leftMargin="0.0" rightMargin="0.0" pageFooter="FALSE" scaleFactor="1.0"/>
+
+<Symbol symbolId="SYMB1" type="sdlSysDgmFrm" xCenter="297" yCenter="420" fixedDimensions="TRUE" width="551" height="775" color="-" fillColor="-">
+<Description></Description>
+<Text></Text>
+
+<Symbol symbolId="SYMB2" type="sdlText" xCenter="275" yCenter="165" fixedDimensions="FALSE" width="462" height="352" color="#000000" fillColor="#FFFFFF">
+<Description></Description>
+<Text>/* Types for machining code and machine id */
+SYNTYPE tCodeOp = Integer
+  CONSTANTS 1:3
+ENDSYNTYPE;
+SYNTYPE tIdMachine = Integer
+  CONSTANTS 1:3
+ENDSYNTYPE;
+
+/* Signals from/to environment */
+SIGNAL sNouvPiece(tCodeOp);
+SIGNAL sCapteurDepotOk, sCapteurPieceArrivee, sCapteurDepartOk;
+SIGNAL sAlertePanneMachine(tIdMachine), sAlerteDefaillance;
+
+/* Internal signals through network */
+SIGNAL sDeposerAlim, sPreparer(tIdMachine), sDeposerMach(tIdMachine);
+SIGNAL sConvoyeurLibre(tIdMachine), sFinUsinage(tIdMachine);
+SIGNAL sRetirerPieceDuConv, sConfRetirerPiece;
+
+/* Real-time anomaly signals (Etape 2) */
+SIGNAL sAnomalieAlim, sAnomalieMachRetrait(tIdMachine), sAnomalieRetrait;
+
+/* Signal lists for channels */
+SIGNALLIST slOp_Sup = sNouvPiece;
+SIGNALLIST slSup_Op = sAlertePanneMachine, sAlerteDefaillance;
+SIGNALLIST slSup_Res = sDeposerAlim, sPreparer, sDeposerMach, sRetirerPieceDuConv;
+SIGNALLIST slRes_Sup = sConvoyeurLibre, sFinUsinage, sConfRetirerPiece, sAnomalieAlim, sAnomalieMachRetrait, sAnomalieRetrait;
+SIGNALLIST slRes_Alim = sDeposerAlim;
+SIGNALLIST slAlim_Res = sAnomalieAlim;
+SIGNALLIST slRes_Mach = sPreparer, sDeposerMach;
+SIGNALLIST slMach_Res = sConvoyeurLibre, sFinUsinage, sAnomalieMachRetrait;
+SIGNALLIST slRes_Ret = sRetirerPieceDuConv;
+SIGNALLIST slRet_Res = sConfRetirerPiece, sAnomalieRetrait;
+SIGNALLIST slCap_Alim = sCapteurDepotOk;
+SIGNALLIST slCap_Mach = sCapteurPieceArrivee, sCapteurDepartOk;
+SIGNALLIST slCap_Ret = sCapteurPieceArrivee;</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB3" type="sdlBlk" xCenter="275" yCenter="396" fixedDimensions="FALSE" width="88" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>bSuperviseur</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB4" type="sdlBlk" xCenter="275" yCenter="528" fixedDimensions="FALSE" width="66" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>bReseau</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB5" type="sdlBlk" xCenter="99" yCenter="671" fixedDimensions="FALSE" width="88" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>bRobot_alim</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB6" type="sdlBlk" xCenter="275" yCenter="671" fixedDimensions="FALSE" width="88" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>bMachines</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB7" type="sdlBlk" xCenter="451" yCenter="671" fixedDimensions="FALSE" width="110" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>bRobot_retrait</Text>
+</Symbol>
+</Symbol>
+
+<Link linkId="LINK0" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cOp_Sup
+</Text>
+<Connector attachedSymbolId="SYMB1" type="chnl" isOutside="FALSE" side="w" position="0.0232258064516" endType="midarrow">
+<Text id="1">[(slSup_Op)]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB3" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[(slOp_Sup)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="275"/>
+
+</Link>
+
+<Link linkId="LINK1" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cSup_Res
+</Text>
+<Connector attachedSymbolId="SYMB3" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slRes_Sup)]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slSup_Res)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="132"/>
+
+</Link>
+
+<Link linkId="LINK2" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cRes_Alim
+</Text>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[(slAlim_Res)]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB5" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slRes_Alim)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="-176"/>
+<LinkSegment orientation="v" length="143"/>
+
+</Link>
+
+<Link linkId="LINK3" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cRes_Mach
+</Text>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slMach_Res)]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB6" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slRes_Mach)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="143"/>
+
+</Link>
+
+<Link linkId="LINK4" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cRes_Ret
+</Text>
+<Connector attachedSymbolId="SYMB4" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[(slRet_Res)]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB7" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slRes_Ret)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="176"/>
+<LinkSegment orientation="v" length="143"/>
+
+</Link>
+
+<Link linkId="LINK5" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cCap_Alim
+</Text>
+<Connector attachedSymbolId="SYMB1" type="chnl" isOutside="FALSE" side="s" position="-0.640653357532" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB5" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slCap_Alim)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-104"/>
+
+</Link>
+
+<Link linkId="LINK6" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cCap_Mach
+</Text>
+<Connector attachedSymbolId="SYMB1" type="chnl" isOutside="FALSE" side="s" position="0.0" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB6" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slCap_Mach)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-104"/>
+
+</Link>
+
+<Link linkId="LINK7" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cCap_Ret
+</Text>
+<Connector attachedSymbolId="SYMB1" type="chnl" isOutside="FALSE" side="s" position="0.637023593466" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB7" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[(slCap_Ret)]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-104"/>
+
+</Link>
+</DiagramPartition>
+
+</Diagram>

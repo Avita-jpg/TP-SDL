@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE Diagram SYSTEM "rtdsDiagram.dtd">
+
+<SdlFSMDiagram language="sdl" type="prcs" is_extract="FALSE" is_temporary="FALSE">
+<SdlFSMPartition name="" needs_cleanup="FALSE">
+<SdlFSMSymbol identifier="SYM1" type="sdlText" text="DCL
+  fileRetrait tFileMach,
+  fileAlim tFileMach,
+  nbRetrait INTEGER := 0,
+  nbAlim INTEGER := 0,
+  machCourante tIdMachine := 1,
+  id tIdMachine := 1;" outline_color="-" background_color="-" center_coordinates="180 112" dimensions="280 144" attached_symbol_id=""/>
+<NonStateTransition top_left_coordinates="380 40">
+<SdlFSMSymbol identifier="SYM2" type="sdlStart" outline_color="-" background_color="-" center_coordinates="644 55" dimensions="60 30" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM3" type="sdlTask" text="fileRetrait(1) := 1, fileRetrait(2) := 1, fileRetrait(3) := 1,
+fileAlim(1) := 1, fileAlim(2) := 1, fileAlim(3) := 1,
+nbRetrait := 0, nbAlim := 0" outline_color="-" background_color="-" center_coordinates="644 116" dimensions="528 64" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM4" type="sdlState" text="ConvLibre" outline_color="-" background_color="-" center_coordinates="644 182" dimensions="100 40" attached_symbol_id=""/>
+</Transition>
+</NonStateTransition>
+<StateTransitionBlock top_left_coordinates="40 262">
+<SdlFSMSymbol identifier="SYM5" type="sdlState" text="ConvLibre" outline_color="-" background_color="-" center_coordinates="238 282" dimensions="100 40" attached_symbol_id=""/>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM6" type="sdlInputSig" text="sReqConvRetrait(id)" outline_color="-" background_color="-" center_coordinates="132 336" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM7" type="sdlTask" text="machCourante := id" outline_color="-" background_color="-" center_coordinates="132 390" dimensions="176 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM8" type="sdlSendSig" text="sDeposerMach(id)" outline_color="-" background_color="-" center_coordinates="132 444" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM9" type="sdlSendSig" text="sRetirerPieceDuConv" outline_color="-" background_color="-" center_coordinates="132 498" dimensions="184 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM10" type="sdlState" text="ConvOccupeRetrait" outline_color="-" background_color="-" center_coordinates="132 552" dimensions="164 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM11" type="sdlInputSig" text="sReqConvAlim(id)" outline_color="-" background_color="-" center_coordinates="348 336" dimensions="160 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM12" type="sdlTask" text="machCourante := id" outline_color="-" background_color="-" center_coordinates="348 390" dimensions="176 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM13" type="sdlSendSig" text="sDeposerAlim" outline_color="-" background_color="-" center_coordinates="348 444" dimensions="128 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM14" type="sdlSendSig" text="sPreparer(id)" outline_color="-" background_color="-" center_coordinates="348 498" dimensions="136 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM15" type="sdlState" text="ConvOccupeAlim" outline_color="-" background_color="-" center_coordinates="348 552" dimensions="140 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+</StateTransitionBlock>
+<StateTransitionBlock top_left_coordinates="40 642">
+<SdlFSMSymbol identifier="SYM16" type="sdlState" text="ConvOccupeAlim" outline_color="-" background_color="-" center_coordinates="670 662" dimensions="140 40" attached_symbol_id=""/>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM17" type="sdlInputSig" text="sReqConvAlim(id)" outline_color="-" background_color="-" center_coordinates="144 716" dimensions="160 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM18" type="sdlTask" text="nbAlim := nbAlim + 1,
+fileAlim(nbAlim) := id" outline_color="-" background_color="-" center_coordinates="144 774" dimensions="208 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM19" type="sdlState" text="-" outline_color="-" background_color="-" center_coordinates="144 832" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM20" type="sdlInputSig" text="sReqConvRetrait(id)" outline_color="-" background_color="-" center_coordinates="412 716" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM21" type="sdlTask" text="nbRetrait := nbRetrait + 1,
+fileRetrait(nbRetrait) := id" outline_color="-" background_color="-" center_coordinates="412 774" dimensions="256 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM22" type="sdlState" text="-" outline_color="-" background_color="-" center_coordinates="412 832" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM23" type="sdlInputSig" text="sConvoyeurLibre(id)" outline_color="-" background_color="-" center_coordinates="938 716" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM24" type="sdlSendSig" text="sPieceEnUsinage(id)" outline_color="-" background_color="-" center_coordinates="938 770" dimensions="184 40" attached_symbol_id=""/>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM25" type="sdlDecision" text="nbRetrait &gt; 0" outline_color="-" background_color="-" center_coordinates="938 826" dimensions="144 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM26" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="724 880" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM27" type="sdlTask" text="machCourante := fileRetrait(1),
+fileRetrait(1) := fileRetrait(2),
+fileRetrait(2) := fileRetrait(3),
+nbRetrait := nbRetrait - 1" outline_color="-" background_color="-" center_coordinates="724 952" dimensions="296 80" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM28" type="sdlSendSig" text="sDeposerMach(machCourante)" outline_color="-" background_color="-" center_coordinates="724 1026" dimensions="240 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM29" type="sdlSendSig" text="sRetirerPieceDuConv" outline_color="-" background_color="-" center_coordinates="724 1080" dimensions="184 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM30" type="sdlState" text="ConvOccupeRetrait" outline_color="-" background_color="-" center_coordinates="724 1134" dimensions="164 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM31" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="1104 880" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM32" type="sdlDecision" text="nbAlim &gt; 0" outline_color="-" background_color="-" center_coordinates="1104 934" dimensions="120 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM33" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="1036 988" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM34" type="sdlTask" text="machCourante := fileAlim(1),
+fileAlim(1) := fileAlim(2),
+fileAlim(2) := fileAlim(3),
+nbAlim := nbAlim - 1" outline_color="-" background_color="-" center_coordinates="1036 1060" dimensions="256 80" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM35" type="sdlSendSig" text="sDeposerAlim" outline_color="-" background_color="-" center_coordinates="1036 1134" dimensions="128 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM36" type="sdlSendSig" text="sPreparer(machCourante)" outline_color="-" background_color="-" center_coordinates="1036 1188" dimensions="216 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM37" type="sdlState" text="ConvOccupeAlim" outline_color="-" background_color="-" center_coordinates="1036 1242" dimensions="140 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM38" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="1250 988" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM39" type="sdlState" text="ConvLibre" outline_color="-" background_color="-" center_coordinates="1250 1040" dimensions="100 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</NormalStateTransition>
+</StateTransitionBlock>
+<StateTransitionBlock top_left_coordinates="40 1332">
+<SdlFSMSymbol identifier="SYM40" type="sdlState" text="ConvOccupeRetrait" outline_color="-" background_color="-" center_coordinates="670 1352" dimensions="164 40" attached_symbol_id=""/>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM41" type="sdlInputSig" text="sReqConvAlim(id)" outline_color="-" background_color="-" center_coordinates="144 1406" dimensions="160 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM42" type="sdlTask" text="nbAlim := nbAlim + 1,
+fileAlim(nbAlim) := id" outline_color="-" background_color="-" center_coordinates="144 1464" dimensions="208 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM43" type="sdlState" text="-" outline_color="-" background_color="-" center_coordinates="144 1522" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM44" type="sdlInputSig" text="sReqConvRetrait(id)" outline_color="-" background_color="-" center_coordinates="412 1406" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM45" type="sdlTask" text="nbRetrait := nbRetrait + 1,
+fileRetrait(nbRetrait) := id" outline_color="-" background_color="-" center_coordinates="412 1464" dimensions="256 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM46" type="sdlState" text="-" outline_color="-" background_color="-" center_coordinates="412 1522" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM47" type="sdlInputSig" text="sConfRetirerPiece" outline_color="-" background_color="-" center_coordinates="938 1406" dimensions="168 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM48" type="sdlSendSig" text="sMachineLiberee(machCourante)" outline_color="-" background_color="-" center_coordinates="938 1460" dimensions="264 40" attached_symbol_id=""/>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM49" type="sdlDecision" text="nbRetrait &gt; 0" outline_color="-" background_color="-" center_coordinates="938 1516" dimensions="144 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM50" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="724 1570" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM51" type="sdlTask" text="machCourante := fileRetrait(1),
+fileRetrait(1) := fileRetrait(2),
+fileRetrait(2) := fileRetrait(3),
+nbRetrait := nbRetrait - 1" outline_color="-" background_color="-" center_coordinates="724 1642" dimensions="296 80" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM52" type="sdlSendSig" text="sDeposerMach(machCourante)" outline_color="-" background_color="-" center_coordinates="724 1716" dimensions="240 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM53" type="sdlSendSig" text="sRetirerPieceDuConv" outline_color="-" background_color="-" center_coordinates="724 1770" dimensions="184 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM54" type="sdlState" text="ConvOccupeRetrait" outline_color="-" background_color="-" center_coordinates="724 1824" dimensions="164 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM55" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="1104 1570" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM56" type="sdlDecision" text="nbAlim &gt; 0" outline_color="-" background_color="-" center_coordinates="1104 1624" dimensions="120 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM57" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="1036 1678" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM58" type="sdlTask" text="machCourante := fileAlim(1),
+fileAlim(1) := fileAlim(2),
+fileAlim(2) := fileAlim(3),
+nbAlim := nbAlim - 1" outline_color="-" background_color="-" center_coordinates="1036 1750" dimensions="256 80" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM59" type="sdlSendSig" text="sDeposerAlim" outline_color="-" background_color="-" center_coordinates="1036 1824" dimensions="128 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM60" type="sdlSendSig" text="sPreparer(machCourante)" outline_color="-" background_color="-" center_coordinates="1036 1878" dimensions="216 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM61" type="sdlState" text="ConvOccupeAlim" outline_color="-" background_color="-" center_coordinates="1036 1932" dimensions="140 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM62" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="1250 1678" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM63" type="sdlState" text="ConvLibre" outline_color="-" background_color="-" center_coordinates="1250 1730" dimensions="100 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</NormalStateTransition>
+</StateTransitionBlock>
+<PageSpecification pageWidth="21.0" pageHeight="29.7" topMargin="1.0" bottomMargin="1.0" leftMargin="1.0" rightMargin="1.0" pageFooter="TRUE" scaleFactor="1.0"/>
+</SdlFSMPartition>
+</SdlFSMDiagram>

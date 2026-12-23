@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE Diagram SYSTEM "rtdsDiagram.dtd">
+
+<SdlFSMDiagram language="sdl" type="prcs" is_extract="FALSE" is_temporary="FALSE">
+<SdlFSMPartition name="" needs_cleanup="FALSE">
+<SdlFSMSymbol identifier="SYM1" type="sdlText" text="DCL
+  id tIdMachine := 1;" outline_color="-" background_color="-" center_coordinates="160 72" dimensions="240 64" attached_symbol_id=""/>
+<NonStateTransition top_left_coordinates="340 40">
+<SdlFSMSymbol identifier="SYM2" type="sdlStart" outline_color="-" background_color="-" center_coordinates="380 55" dimensions="60 30" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM3" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="380 104" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NonStateTransition>
+<StateTransitionBlock top_left_coordinates="40 184">
+<SdlFSMSymbol identifier="SYM4" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1080 204" dimensions="80 40" attached_symbol_id=""/>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM5" type="sdlInputSig" text="sDeposerAlim" outline_color="-" background_color="-" center_coordinates="160 258" dimensions="128 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM6" type="sdlSendSig" text="sDeposerAlim VIA rRes_Alim" outline_color="-" background_color="-" center_coordinates="160 312" dimensions="240 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM7" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="160 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM8" type="sdlInputSig" text="sPreparer(id)" outline_color="-" background_color="-" center_coordinates="440 258" dimensions="136 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM9" type="sdlSendSig" text="sPreparer(id) VIA rRes_Mach" outline_color="-" background_color="-" center_coordinates="440 312" dimensions="248 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM10" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="440 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM11" type="sdlInputSig" text="sDeposerMach(id)" outline_color="-" background_color="-" center_coordinates="736 258" dimensions="160 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM12" type="sdlSendSig" text="sDeposerMach(id) VIA rRes_Mach" outline_color="-" background_color="-" center_coordinates="736 312" dimensions="272 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM13" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="736 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM14" type="sdlInputSig" text="sRetirerPieceDuConv" outline_color="-" background_color="-" center_coordinates="1052 258" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM15" type="sdlSendSig" text="sRetirerPieceDuConv VIA rRes_Ret" outline_color="-" background_color="-" center_coordinates="1052 312" dimensions="288 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM16" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1052 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM17" type="sdlInputSig" text="sConvoyeurLibre(id)" outline_color="-" background_color="-" center_coordinates="1376 258" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM18" type="sdlSendSig" text="sConvoyeurLibre(id) VIA rSup_Res" outline_color="-" background_color="-" center_coordinates="1376 312" dimensions="288 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM19" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1376 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM20" type="sdlInputSig" text="sFinUsinage(id)" outline_color="-" background_color="-" center_coordinates="1684 258" dimensions="152 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM21" type="sdlSendSig" text="sFinUsinage(id) VIA rSup_Res" outline_color="-" background_color="-" center_coordinates="1684 312" dimensions="256 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM22" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1684 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM23" type="sdlInputSig" text="sConfRetirerPiece" outline_color="-" background_color="-" center_coordinates="1984 258" dimensions="168 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM24" type="sdlSendSig" text="sConfRetirerPiece VIA rSup_Res" outline_color="-" background_color="-" center_coordinates="1984 312" dimensions="272 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM25" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1984 366" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+</StateTransitionBlock>
+<PageSpecification pageWidth="21.0" pageHeight="29.7" topMargin="1.0" bottomMargin="1.0" leftMargin="1.0" rightMargin="1.0" pageFooter="TRUE" scaleFactor="1.0"/>
+</SdlFSMPartition>
+</SdlFSMDiagram>

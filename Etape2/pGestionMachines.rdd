@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE Diagram SYSTEM "rtdsDiagram.dtd">
+
+<SdlFSMDiagram language="sdl" type="prcs" is_extract="FALSE" is_temporary="FALSE">
+<SdlFSMPartition name="" needs_cleanup="FALSE">
+<SdlFSMSymbol identifier="SYM1" type="sdlText" text="DCL
+  etatMach tTabEtatMach,
+  fileAttente tTabCompteur,
+  id tIdMachine := 1;
+
+TIMER
+  tUsinage1,
+  tUsinage2,
+  tUsinage3;" outline_color="-" background_color="-" center_coordinates="164 129" dimensions="248 178" attached_symbol_id=""/>
+<NonStateTransition top_left_coordinates="348 40">
+<SdlFSMSymbol identifier="SYM2" type="sdlStart" outline_color="-" background_color="-" center_coordinates="452 55" dimensions="60 30" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM3" type="sdlTask" text="etatMach(1) := eLibre,
+etatMach(2) := eLibre,
+etatMach(3) := eLibre,
+fileAttente(1) := 0,
+fileAttente(2) := 0,
+fileAttente(3) := 0" outline_color="-" background_color="-" center_coordinates="452 140" dimensions="208 112" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM4" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="452 230" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NonStateTransition>
+<StateTransitionBlock top_left_coordinates="40 310">
+<SdlFSMSymbol identifier="SYM5" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="2328 330" dimensions="80 40" attached_symbol_id=""/>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM6" type="sdlInputSig" text="sDemandeUsinage(id)" outline_color="-" background_color="-" center_coordinates="480 384" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM7" type="sdlDecision" text="etatMach(id) = eEnPanne" outline_color="-" background_color="-" center_coordinates="480 440" dimensions="224 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM8" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="148 494" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM9" type="sdlSendSig" text="sAlertePanneMachine(id)" outline_color="-" background_color="-" center_coordinates="148 546" dimensions="216 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM10" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="148 600" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM11" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="606 494" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM12" type="sdlDecision" text="etatMach(id) = eLibre" outline_color="-" background_color="-" center_coordinates="606 548" dimensions="208 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM13" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="420 602" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM14" type="sdlTask" text="etatMach(id) := eAttenteAlim" outline_color="-" background_color="-" center_coordinates="420 654" dimensions="256 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM15" type="sdlSendSig" text="sReqConvAlim(id)" outline_color="-" background_color="-" center_coordinates="420 708" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM16" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="420 762" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM17" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="752 602" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM18" type="sdlTask" text="fileAttente(id) := fileAttente(id) + 1" outline_color="-" background_color="-" center_coordinates="752 654" dimensions="336 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM19" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="752 708" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM20" type="sdlInputSig" text="sPieceEnUsinage(id)" outline_color="-" background_color="-" center_coordinates="1340 384" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM21" type="sdlTask" text="etatMach(id) := eEnUsinage" outline_color="-" background_color="-" center_coordinates="1340 438" dimensions="240 40" attached_symbol_id=""/>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM22" type="sdlDecision" text="id" outline_color="-" background_color="-" center_coordinates="1340 494" dimensions="110 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM23" type="sdlAnswer" text="1" outline_color="-" background_color="-" center_coordinates="1072 548" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM24" type="sdlInitTimer" text="SET(NOW + 300, tUsinage1)" outline_color="-" background_color="-" center_coordinates="1072 600" dimensions="232 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM25" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1072 654" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM26" type="sdlAnswer" text="2" outline_color="-" background_color="-" center_coordinates="1340 548" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM27" type="sdlInitTimer" text="SET(NOW + 300, tUsinage2)" outline_color="-" background_color="-" center_coordinates="1340 600" dimensions="232 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM28" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1340 654" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM29" type="sdlAnswer" text="else" outline_color="-" background_color="-" center_coordinates="1608 548" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM30" type="sdlInitTimer" text="SET(NOW + 300, tUsinage3)" outline_color="-" background_color="-" center_coordinates="1608 600" dimensions="232 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM31" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1608 654" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM32" type="sdlInputSig" text="sFinUsinage(id)" outline_color="-" background_color="-" center_coordinates="2262 384" dimensions="152 40" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM33" type="sdlDecision" text="etatMach(id) = eEnPanne" outline_color="-" background_color="-" center_coordinates="2262 440" dimensions="224 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM34" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="1800 494" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM35" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="1800 546" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM36" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="2320 494" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM37" type="sdlDecision" text="id" outline_color="-" background_color="-" center_coordinates="2320 548" dimensions="110 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM38" type="sdlAnswer" text="1" outline_color="-" background_color="-" center_coordinates="2012 602" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM39" type="sdlResetTimer" text="RESET(tUsinage1)" outline_color="-" background_color="-" center_coordinates="2012 654" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM40" type="sdlTask" text="etatMach(1) := eAttenteRetrait" outline_color="-" background_color="-" center_coordinates="2012 708" dimensions="272 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM41" type="sdlSendSig" text="sReqConvRetrait(1)" outline_color="-" background_color="-" center_coordinates="2012 762" dimensions="176 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM42" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="2012 816" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM43" type="sdlAnswer" text="2" outline_color="-" background_color="-" center_coordinates="2320 602" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM44" type="sdlResetTimer" text="RESET(tUsinage2)" outline_color="-" background_color="-" center_coordinates="2320 654" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM45" type="sdlTask" text="etatMach(2) := eAttenteRetrait" outline_color="-" background_color="-" center_coordinates="2320 708" dimensions="272 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM46" type="sdlSendSig" text="sReqConvRetrait(2)" outline_color="-" background_color="-" center_coordinates="2320 762" dimensions="176 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM47" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="2320 816" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM48" type="sdlAnswer" text="else" outline_color="-" background_color="-" center_coordinates="2628 602" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM49" type="sdlResetTimer" text="RESET(tUsinage3)" outline_color="-" background_color="-" center_coordinates="2628 654" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM50" type="sdlTask" text="etatMach(3) := eAttenteRetrait" outline_color="-" background_color="-" center_coordinates="2628 708" dimensions="272 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM51" type="sdlSendSig" text="sReqConvRetrait(3)" outline_color="-" background_color="-" center_coordinates="2628 762" dimensions="176 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM52" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="2628 816" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM53" type="sdlInputSig" text="sMachineLiberee(id)" outline_color="-" background_color="-" center_coordinates="3152 384" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM54" type="sdlDecision" text="etatMach(id) = eEnPanne" outline_color="-" background_color="-" center_coordinates="3152 440" dimensions="224 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM55" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="2840 494" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM56" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="2840 546" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM57" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="3210 494" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<DecisionBlock>
+<SdlFSMSymbol identifier="SYM58" type="sdlDecision" text="fileAttente(id) &gt; 0" outline_color="-" background_color="-" center_coordinates="3210 548" dimensions="192 44" attached_symbol_id=""/>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM59" type="sdlAnswer" text="true" outline_color="-" background_color="-" center_coordinates="3088 602" dimensions="60 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM60" type="sdlTask" text="fileAttente(id) := fileAttente(id) - 1,
+etatMach(id) := eAttenteAlim" outline_color="-" background_color="-" center_coordinates="3088 658" dimensions="344 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM61" type="sdlSendSig" text="sReqConvAlim(id)" outline_color="-" background_color="-" center_coordinates="3088 716" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM62" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="3088 770" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+<DecisionBranch>
+<SdlFSMSymbol identifier="SYM63" type="sdlAnswer" text="false" outline_color="-" background_color="-" center_coordinates="3400 602" dimensions="64 36" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM64" type="sdlTask" text="etatMach(id) := eLibre" outline_color="-" background_color="-" center_coordinates="3400 654" dimensions="208 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM65" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="3400 708" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</DecisionBranch>
+</DecisionBlock>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM66" type="sdlInputSig" text="tUsinage1" outline_color="-" background_color="-" center_coordinates="3652 384" dimensions="104 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM67" type="sdlTask" text="etatMach(1) := eEnPanne,
+fileAttente(1) := 0" outline_color="-" background_color="-" center_coordinates="3652 442" dimensions="224 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM68" type="sdlSendSig" text="sAlertePanneMachine(1)" outline_color="-" background_color="-" center_coordinates="3652 500" dimensions="208 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM69" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="3652 554" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM70" type="sdlInputSig" text="tUsinage2" outline_color="-" background_color="-" center_coordinates="3912 384" dimensions="104 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM71" type="sdlTask" text="etatMach(2) := eEnPanne,
+fileAttente(2) := 0" outline_color="-" background_color="-" center_coordinates="3912 442" dimensions="224 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM72" type="sdlSendSig" text="sAlertePanneMachine(2)" outline_color="-" background_color="-" center_coordinates="3912 500" dimensions="208 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM73" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="3912 554" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM74" type="sdlInputSig" text="tUsinage3" outline_color="-" background_color="-" center_coordinates="4172 384" dimensions="104 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM75" type="sdlTask" text="etatMach(3) := eEnPanne,
+fileAttente(3) := 0" outline_color="-" background_color="-" center_coordinates="4172 442" dimensions="224 48" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM76" type="sdlSendSig" text="sAlertePanneMachine(3)" outline_color="-" background_color="-" center_coordinates="4172 500" dimensions="208 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM77" type="sdlState" text="Actif" outline_color="-" background_color="-" center_coordinates="4172 554" dimensions="80 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+<NormalStateTransition>
+<SdlFSMSymbol identifier="SYM78" type="sdlInputSig" text="sPassageDefaillance" outline_color="-" background_color="-" center_coordinates="4468 384" dimensions="184 40" attached_symbol_id=""/>
+<Transition>
+<SdlFSMSymbol identifier="SYM79" type="sdlResetTimer" text="RESET(tUsinage1)" outline_color="-" background_color="-" center_coordinates="4468 438" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM80" type="sdlResetTimer" text="RESET(tUsinage2)" outline_color="-" background_color="-" center_coordinates="4468 492" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM81" type="sdlResetTimer" text="RESET(tUsinage3)" outline_color="-" background_color="-" center_coordinates="4468 546" dimensions="160 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM82" type="sdlSendSig" text="sPassageDefaillance VIA rRec_Mach" outline_color="-" background_color="-" center_coordinates="4468 600" dimensions="296 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM83" type="sdlSendSig" text="sAlerteDefaillance" outline_color="-" background_color="-" center_coordinates="4468 654" dimensions="176 40" attached_symbol_id=""/>
+<SdlFSMSymbol identifier="SYM84" type="sdlState" text="Defaillance" outline_color="-" background_color="-" center_coordinates="4468 708" dimensions="116 40" attached_symbol_id=""/>
+</Transition>
+</NormalStateTransition>
+</StateTransitionBlock>
+<PageSpecification pageWidth="21.0" pageHeight="29.7" topMargin="1.0" bottomMargin="1.0" leftMargin="1.0" rightMargin="1.0" pageFooter="TRUE" scaleFactor="1.0"/>
+</SdlFSMPartition>
+</SdlFSMDiagram>

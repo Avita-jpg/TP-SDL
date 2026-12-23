@@ -18,114 +18,147 @@
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sPret
-" identifier="_LINK_2"/>
-<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_RECEIVE" color="#000000" text="sPret
-" identifier="_LINK_2"/>
+<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sNouvPiece(codeOp)
+" identifier="_LINK_1"/>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sNouvPiece(codeOp)
+" identifier="_LINK_1"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sNouvPiece
-" identifier="_LINK_5"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sNouvPiece
-" identifier="_LINK_5"/>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="CONDITION_START" color="-" text="Convoyeur_Occupe
+" identifier="_SYMBOL_1" background="-"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sConvLibre(idRobotAlim)
-" identifier="_LINK_11"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConvLibre(idRobotAlim)
-" identifier="_LINK_11"/>
+<MscEvent event_type="CONDITION_END" color="-" text="Convoyeur_Occupe
+" identifier="_SYMBOL_1"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
 <MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sDeposerPieceSurConv
-" identifier="_LINK_7"/>
+" identifier="_LINK_2"/>
 <MscEvent lifeline_ids="_LIFELINE_2" event_type="MESSAGE_RECEIVE" color="#000000" text="sDeposerPieceSurConv
-" identifier="_LINK_7"/>
+" identifier="_LINK_2"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sConvPiece(idMachine)
-" identifier="_LINK_19"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConvPiece(idMachine)
-" identifier="_LINK_19"/>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sPreparer
+" identifier="_LINK_3"/>
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_RECEIVE" color="#000000" text="sPreparer
+" identifier="_LINK_3"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sRetirerPieceDuConv
-" identifier="_LINK_9"/>
-<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_RECEIVE" color="#000000" text="sRetirerPieceDuConv
-" identifier="_LINK_9"/>
+<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sCapteurDepotOk
+" identifier="_LINK_4"/>
+<MscEvent lifeline_ids="_LIFELINE_2" event_type="MESSAGE_RECEIVE" color="#000000" text="sCapteurDepotOk
+" identifier="_LINK_4"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_SEND" color="#000000" text="sConfRetirerPiece
-" identifier="_LINK_13"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConfRetirerPiece
-" identifier="_LINK_13"/>
+<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sCapteurPieceArrivee
+" identifier="_LINK_5"/>
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_RECEIVE" color="#000000" text="sCapteurPieceArrivee
+" identifier="_LINK_5"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_SEND" color="#000000" text="sConvoyeurLibre
+" identifier="_LINK_6"/>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConvoyeurLibre
+" identifier="_LINK_6"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="CONDITION_START" color="-" text="Convoyeur_Libre
+" identifier="_SYMBOL_2" background="-"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent event_type="CONDITION_END" color="-" text="Convoyeur_Libre
+" identifier="_SYMBOL_2"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
 <MscEvent lifeline_ids="_LIFELINE_3" event_type="CONDITION_START" color="-" text="Occupé
-" identifier="_SYMBOL_0" background="-"/>
+" identifier="_SYMBOL_3" background="-"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
 <MscEvent event_type="CONDITION_END" color="-" text="Occupé
-" identifier="_SYMBOL_0"/>
+" identifier="_SYMBOL_3"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
 <MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_SEND" color="#000000" text="sFinUsinage
-" identifier="_LINK_15"/>
+" identifier="_LINK_7"/>
 <MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sFinUsinage
-" identifier="_LINK_15"/>
+" identifier="_LINK_7"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sConvLibre(idMachine)
-" identifier="_LINK_21"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConvLibre(idMachine)
-" identifier="_LINK_21"/>
-<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
-</MscEventRow>
-<MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sDeposerPieceSurConv
-" identifier="_LINK_17"/>
-<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_RECEIVE" color="#000000" text="sDeposerPieceSurConv
-" identifier="_LINK_17"/>
-<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
-</MscEventRow>
-<MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_3" event_type="CONDITION_START" color="-" text="Libre
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="CONDITION_START" color="-" text="Convoyeur_Occupe
 " identifier="_SYMBOL_4" background="-"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent event_type="CONDITION_END" color="-" text="Libre
+<MscEvent event_type="CONDITION_END" color="-" text="Convoyeur_Occupe
 " identifier="_SYMBOL_4"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
-<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sConvPiece(idRobotRetrait)
-" identifier="_LINK_23"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConvPiece(idRobotRetrait)
-" identifier="_LINK_23"/>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sDeposerPieceSurConv
+" identifier="_LINK_8"/>
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_RECEIVE" color="#000000" text="sDeposerPieceSurConv
+" identifier="_LINK_8"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
 <MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_SEND" color="#000000" text="sRetirerPieceDuConv
-" identifier="_LINK_25"/>
+" identifier="_LINK_9"/>
 <MscEvent lifeline_ids="_LIFELINE_4" event_type="MESSAGE_RECEIVE" color="#000000" text="sRetirerPieceDuConv
-" identifier="_LINK_25"/>
+" identifier="_LINK_9"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sCapteurDepartOk
+" identifier="_LINK_10"/>
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="MESSAGE_RECEIVE" color="#000000" text="sCapteurDepartOk
+" identifier="_LINK_10"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="CONDITION_START" color="-" text="Libre
+" identifier="_SYMBOL_5" background="-"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent event_type="CONDITION_END" color="-" text="Libre
+" identifier="_SYMBOL_5"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent lifeline_ids="_LIFELINE_0" event_type="MESSAGE_SEND" color="#000000" text="sCapteurPieceArrivee
+" identifier="_LINK_11"/>
+<MscEvent lifeline_ids="_LIFELINE_4" event_type="MESSAGE_RECEIVE" color="#000000" text="sCapteurPieceArrivee
+" identifier="_LINK_11"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
 <MscEvent lifeline_ids="_LIFELINE_4" event_type="MESSAGE_SEND" color="#000000" text="sConfRetirerPiece
-" identifier="_LINK_31"/>
+" identifier="_LINK_12"/>
 <MscEvent lifeline_ids="_LIFELINE_1" event_type="MESSAGE_RECEIVE" color="#000000" text="sConfRetirerPiece
-" identifier="_LINK_31"/>
+" identifier="_LINK_12"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="CONDITION_START" color="-" text="Convoyeur_Libre
+" identifier="_SYMBOL_6" background="-"/>
+<MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
+</MscEventRow>
+<MscEventRow>
+<MscEvent event_type="CONDITION_END" color="-" text="Convoyeur_Libre
+" identifier="_SYMBOL_6"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
 <MscEventRow>
