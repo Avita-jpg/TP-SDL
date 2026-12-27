@@ -7,13 +7,13 @@
 <MscEventRow>
 <MscEvent lifeline_ids="_LIFELINE_0" event_type="PROCESS_START" color="-" text="Env
 " text_size="29 -" background="-"/>
-<MscEvent lifeline_ids="_LIFELINE_1" event_type="PROCESS_START" color="-" text="pSuperviseur
+<MscEvent lifeline_ids="_LIFELINE_1" event_type="PROCESS_START" color="-" text="bSuperviseur
 " text_size="92 -" background="-"/>
-<MscEvent lifeline_ids="_LIFELINE_2" event_type="PROCESS_START" color="-" text="pRobot_alim
+<MscEvent lifeline_ids="_LIFELINE_2" event_type="PROCESS_START" color="-" text="bRobot_alim
 " text_size="85 -" background="-"/>
-<MscEvent lifeline_ids="_LIFELINE_3" event_type="PROCESS_START" color="-" text="pMachine
+<MscEvent lifeline_ids="_LIFELINE_3" event_type="PROCESS_START" color="-" text="bMachine
 " text_size="64 -" background="-"/>
-<MscEvent lifeline_ids="_LIFELINE_4" event_type="PROCESS_START" color="-" text="pRobot_retrait
+<MscEvent lifeline_ids="_LIFELINE_4" event_type="PROCESS_START" color="-" text="bRobot_retrait
 " text_size="106 -" background="-"/>
 <MscEvent event_type="ABSOLUTE_TIME" color="#000000" text=""/>
 </MscEventRow>
