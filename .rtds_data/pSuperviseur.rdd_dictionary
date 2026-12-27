@@ -31,4 +31,12 @@
 <SymbolReference symbolId="SYM3"/>
 </UsingSymbols>
 </Item>
+<Item id="ITEM5" type="state" name="ConvOccupe" parentId="ITEM1" scope="none" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<DefiningSymbols>
+<SymbolReference symbolId="SYM11"/>
+</DefiningSymbols>
+<UsingSymbols>
+<SymbolReference symbolId="SYM10"/>
+</UsingSymbols>
+</Item>
 </DictionaryObjects>

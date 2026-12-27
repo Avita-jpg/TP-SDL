@@ -8,4 +8,12 @@
 <SymbolReference symbolId="SYMB1"/>
 </UsingSymbols>
 </Item>
+<Item id="ITEM2" type="process" name="pSuperviseur" parentId="ITEM1" scope="none" minInstances="1" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<DefiningSymbols>
+<SymbolReference symbolId="SYMB2"/>
+</DefiningSymbols>
+<UsingSymbols>
+<SymbolReference symbolId="SYMB2"/>
+</UsingSymbols>
+</Item>
 </DictionaryObjects>

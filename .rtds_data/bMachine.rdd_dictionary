@@ -7,5 +7,23 @@
 <UsingSymbols>
 <SymbolReference symbolId="SYMB1"/>
 </UsingSymbols>
+<SignalWindow id="SIGWDW2" insideDiagram="TRUE">
+<ConnectorReference linkId="LINK6" isFrom="TRUE"/>
+<Connections>
+<Connection name="cSupMachine"/>
+</Connections>
+</SignalWindow>
+<Channel name="cSupMachine" fromSignalWindow="SIGWDW2" toSignalWindow="SIGWDW1"/>
+</Item>
+<Item id="ITEM2" type="process" name="pMachine" parentId="ITEM1" scope="none" minInstances="1" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<DefiningSymbols>
+<SymbolReference symbolId="SYMB2"/>
+</DefiningSymbols>
+<UsingSymbols>
+<SymbolReference symbolId="SYMB2"/>
+</UsingSymbols>
+<SignalWindow id="SIGWDW1" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK6" isFrom="FALSE"/>
+</SignalWindow>
 </Item>
 </DictionaryObjects>
