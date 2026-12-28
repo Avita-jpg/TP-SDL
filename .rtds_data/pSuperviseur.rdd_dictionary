@@ -27,6 +27,9 @@
 </UsingSymbols>
 </Item>
 <Item id="ITEM4" type="state" name="Pret" parentId="ITEM1" scope="none" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<DefiningSymbols>
+<SymbolReference symbolId="SYM3"/>
+</DefiningSymbols>
 <UsingSymbols>
 <SymbolReference symbolId="SYM3"/>
 </UsingSymbols>

@@ -18,8 +18,7 @@
 </Symbol>
 
 <Link linkId="LINK6" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
-<Text>cSupMachine
-</Text>
+<Text>cSupMachine</Text>
 <Connector attachedSymbolId="SYMB1" type="chnlgate" isOutside="FALSE" side="w" position="-0.00516129032258" endType="midarrow">
 <Text id="1">[]</Text>
 <Text id="2">cSupMachine</Text>
