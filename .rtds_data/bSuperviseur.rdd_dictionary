@@ -3,17 +3,130 @@
 <!DOCTYPE DictionaryObjects SYSTEM "rtdsDictionaryObjects.dtd">
 
 <DictionaryObjects version="13350" language="none" diagramType="blk">
+<Signal id="SIG1" name="sIdMachine">
+</Signal>
+<Signal id="SIG2" name="sVide">
+</Signal>
+<Signal id="SIG3" name="sDemandePieceConv">
+</Signal>
+<Signal id="SIG4" name="sLiberationMachine">
+</Signal>
+<Signal id="SIG5" name="sDemandePiece">
+</Signal>
+<Signal id="SIG6" name="sPret">
+</Signal>
+<Signal id="SIG7" name="sPiece">
+</Signal>
+<Signal id="SIG8" name="sNouvPiece">
+</Signal>
 <Item id="ITEM1" type="block" name="bSuperviseur" scope="current" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
 <UsingSymbols>
 <SymbolReference symbolId="SYMB1"/>
 </UsingSymbols>
+<SignalWindow id="SIGWDW8" insideDiagram="TRUE">
+<ConnectorReference linkId="LINK151" isFrom="TRUE"/>
+<Connections>
+<Connection name="cSupEnv"/>
+</Connections>
+<SentSignals>
+<SignalReference id="SIG8"/>
+</SentSignals>
+<ReceivedSignals>
+<SignalReference id="SIG6"/>
+</ReceivedSignals>
+</SignalWindow>
+<Channel name="cConvAlloc" fromSignalWindow="SIGWDW1" toSignalWindow="SIGWDW6"/>
+<Channel name="cFileAlloc" fromSignalWindow="SIGWDW4" toSignalWindow="SIGWDW2"/>
+<Channel name="cSupEnv" fromSignalWindow="SIGWDW8" toSignalWindow="SIGWDW3"/>
+<Channel name="pConvFile" fromSignalWindow="SIGWDW5" toSignalWindow="SIGWDW7"/>
 </Item>
-<Item id="ITEM2" type="process" name="pSuperviseur" parentId="ITEM1" scope="none" minInstances="1" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<Item id="ITEM2" type="process" name="pAllocationMachines" parentId="ITEM1" scope="none" minInstances="1" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
 <DefiningSymbols>
-<SymbolReference symbolId="SYMB2"/>
+<SymbolReference symbolId="SYMB3"/>
 </DefiningSymbols>
 <UsingSymbols>
-<SymbolReference symbolId="SYMB2"/>
+<SymbolReference symbolId="SYMB3"/>
 </UsingSymbols>
+<SignalWindow id="SIGWDW1" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK149" isFrom="TRUE"/>
+<SentSignals>
+<SignalReference id="SIG1"/>
+<SignalReference id="SIG2"/>
+</SentSignals>
+<ReceivedSignals>
+<SignalReference id="SIG3"/>
+<SignalReference id="SIG4"/>
+</ReceivedSignals>
+</SignalWindow>
+<SignalWindow id="SIGWDW2" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK150" isFrom="FALSE"/>
+<SentSignals>
+<SignalReference id="SIG5"/>
+<SignalReference id="SIG6"/>
+</SentSignals>
+<ReceivedSignals>
+<SignalReference id="SIG7"/>
+<SignalReference id="SIG2"/>
+</ReceivedSignals>
+</SignalWindow>
+</Item>
+<Item id="ITEM3" type="process" name="pFileAttente" parentId="ITEM1" scope="none" minInstances="1" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<DefiningSymbols>
+<SymbolReference symbolId="SYMB78"/>
+</DefiningSymbols>
+<UsingSymbols>
+<SymbolReference symbolId="SYMB78"/>
+</UsingSymbols>
+<SignalWindow id="SIGWDW4" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK150" isFrom="TRUE"/>
+<SentSignals>
+<SignalReference id="SIG7"/>
+<SignalReference id="SIG2"/>
+</SentSignals>
+<ReceivedSignals>
+<SignalReference id="SIG5"/>
+<SignalReference id="SIG6"/>
+</ReceivedSignals>
+</SignalWindow>
+<SignalWindow id="SIGWDW5" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK152" isFrom="TRUE"/>
+<ReceivedSignals>
+<SignalReference id="SIG6"/>
+</ReceivedSignals>
+</SignalWindow>
+<SignalWindow id="SIGWDW3" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK151" isFrom="FALSE"/>
+<SentSignals>
+<SignalReference id="SIG6"/>
+</SentSignals>
+<ReceivedSignals>
+<SignalReference id="SIG8"/>
+</ReceivedSignals>
+</SignalWindow>
+</Item>
+<Item id="ITEM4" type="process" name="pGestionConvoyeur" parentId="ITEM1" scope="none" minInstances="1" formalParameterOrder="-" isFormalParam="FALSE" isSyntype="FALSE">
+<DefiningSymbols>
+<SymbolReference symbolId="SYMB87"/>
+</DefiningSymbols>
+<UsingSymbols>
+<SymbolReference symbolId="SYMB87"/>
+</UsingSymbols>
+<SignalWindow id="SIGWDW6" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK149" isFrom="FALSE"/>
+<SentSignals>
+<SignalReference id="SIG3"/>
+<SignalReference id="SIG4"/>
+</SentSignals>
+<ReceivedSignals>
+<SignalReference id="SIG1"/>
+<SignalReference id="SIG2"/>
+</ReceivedSignals>
+</SignalWindow>
+<SignalWindow id="SIGWDW7" insideDiagram="FALSE">
+<ConnectorReference linkId="LINK152" isFrom="FALSE"/>
+<SentSignals>
+<SignalReference id="SIG6"/>
+</SentSignals>
+</SignalWindow>
 </Item>
 </DictionaryObjects>

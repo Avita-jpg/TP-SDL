@@ -4,19 +4,107 @@
 
 <Diagram language="sdl" type="blk" defaultColorsNeedFixing="FALSE" name="bSuperviseur" showMsgData="full" linksCrossingAllowed="FALSE" cellWidthMm="4">
 
-<DiagramPartition name="Part. 0" nbPagesH="1" nbPagesV="1">
-<PageSpecification pageWidth="21" pageHeight="29.7" topMargin="0" bottomMargin="0" leftMargin="0" rightMargin="0" pageFooter="FALSE" scaleFactor="1.0"/>
+<DiagramPartition name="Part. 0" nbPagesH="2" nbPagesV="1">
+<PageSpecification pageWidth="21.0" pageHeight="29.7" topMargin="0.0" bottomMargin="0.0" leftMargin="0.0" rightMargin="0.0" pageFooter="FALSE" scaleFactor="1.0"/>
 
-<Symbol symbolId="SYMB1" type="sdlBlkDgmFrm" xCenter="297" yCenter="420" fixedDimensions="TRUE" width="551" height="775" color="-" fillColor="-">
+<Symbol symbolId="SYMB1" type="sdlBlkDgmFrm" xCenter="595" yCenter="420" fixedDimensions="TRUE" width="1146" height="775" color="-" fillColor="-">
 <Description></Description>
 <Text></Text>
 
-<Symbol symbolId="SYMB2" type="sdlPrcs" xCenter="165" yCenter="253" fixedDimensions="FALSE" width="110" height="44" color="#000000" fillColor="#C4EFED">
+<Symbol symbolId="SYMB3" type="sdlPrcs" xCenter="462" yCenter="506" fixedDimensions="TRUE" width="154" height="66" color="#000000" fillColor="#C4EFED">
 <Description></Description>
-<Text>pSuperviseur
+<Text>pAllocationMachines</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB4" type="sdlText" xCenter="121" yCenter="264" fixedDimensions="FALSE" width="198" height="66" color="#000000" fillColor="#FFFFFF">
+<Description></Description>
+<Text>signal sIdMachine(PId),
+signal sLiberationMachine(PId);
+</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB78" type="sdlPrcs" xCenter="187" yCenter="517" fixedDimensions="FALSE" width="110" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>pFileAttente</Text>
+</Symbol>
+
+<Symbol symbolId="SYMB87" type="sdlPrcs" xCenter="462" yCenter="363" fixedDimensions="FALSE" width="132" height="44" color="#000000" fillColor="#C4EFED">
+<Description></Description>
+<Text>pGestionConvoyeur
 </Text>
 </Symbol>
 </Symbol>
+
+<Link linkId="LINK151" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cSupEnv</Text>
+<Connector attachedSymbolId="SYMB1" type="chnlgate" isOutside="FALSE" side="w" position="0.335483870968" endType="midarrow">
+<Text id="1">[sPret]
+</Text>
+<Text id="2">cSupEnv</Text>
+</Connector>
+<Connector attachedSymbolId="SYMB78" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[sNouvPiece]
+</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="187"/>
+
+</Link>
+
+<Link linkId="LINK149" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cConvAlloc
+</Text>
+<Connector attachedSymbolId="SYMB3" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[sDemandePieceConv, sLiberationMachine]
+</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB87" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[sIdMachine, sVide]
+</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-143"/>
+
+</Link>
+
+<Link linkId="LINK150" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>cFileAlloc
+</Text>
+<Connector attachedSymbolId="SYMB78" type="chnl" isOutside="TRUE" side="y" position="-0.5" endType="midarrow">
+<Text id="1">[sDemandePiece,
+sPieceNonAllouee;
+sPieceAllouee,
+sPret]
+</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB3" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[sPiece,
+sVide]
+</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="h" length="275"/>
+
+</Link>
+
+<Link linkId="LINK152" type="chnl" textSegmentNum="0" color="#000000" reverseRead="FALSE" oriented="TRUE">
+<Text>pConvFile
+</Text>
+<Connector attachedSymbolId="SYMB78" type="chnl" isOutside="TRUE" side="x" position="0.0" endType="midarrow">
+<Text id="1">[sPret]
+</Text>
+<Text id="2"></Text>
+</Connector>
+<Connector attachedSymbolId="SYMB87" type="chnl" isOutside="TRUE" side="y" position="0.0" endType="midarrow">
+<Text id="1">[]</Text>
+<Text id="2"></Text>
+</Connector>
+<LinkSegment orientation="v" length="-154"/>
+<LinkSegment orientation="h" length="275"/>
+
+</Link>
 </DiagramPartition>
 
 </Diagram>
